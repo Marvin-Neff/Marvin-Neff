@@ -1,0 +1,114 @@
+{
+  "username": "Marvin-Neff",
+  "name": "MARVIN",
+  "role": "Webentwickler",
+  "location": "Deutschland",
+  "avatarCrop": {
+    "left": 95,
+    "top": 22,
+    "size": 275
+  },
+  "about": [
+    {
+      "message": "entwickelt mit KI-Agenten: Claude Code und T3 Code",
+      "date": "aktuell"
+    },
+    {
+      "message": "vertieft TYPO3 v14, React und Next.js",
+      "date": "aktuell"
+    },
+    {
+      "message": "beschäftigt sich mit UI-Design",
+      "date": "aktuell"
+    },
+    {
+      "message": "Selfhosting und Gaming",
+      "date": "nach Feierabend"
+    },
+    {
+      "message": "init: Marvin-Neff auf GitHub",
+      "date": "Jan 2025"
+    }
+  ],
+  "stack": [
+    {
+      "name": "TYPO3",
+      "icon": "typo3"
+    },
+    {
+      "name": "PHP",
+      "icon": "php"
+    },
+    {
+      "name": "Laravel",
+      "icon": "laravel"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "React",
+      "icon": "react"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs"
+    },
+    {
+      "name": "Tailwind",
+      "icon": "tailwindcss"
+    },
+    {
+      "name": "MySQL",
+      "icon": "mysql"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Playwright",
+      "icon": "playwright"
+    },
+    {
+      "name": "Claude Code",
+      "icon": "claudecode"
+    },
+    {
+      "name": "T3 Code",
+      "icon": "t3code"
+    }
+  ],
+  "projects": [],
+  "links": [
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Marvin-Neff?tab=repositories"
+    },
+    {
+      "name": "Instagram",
+      "icon": "instagram",
+      "url": ""
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": ""
+    },
+    {
+      "name": "E-Mail",
+      "icon": "email",
+      "url": ""
+    }
+  ]
+}
