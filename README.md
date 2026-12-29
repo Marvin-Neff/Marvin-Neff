@@ -5,10 +5,10 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About: building with AI agents: Claude Code and T3 Code; going deeper into TYPO3 v14, React and Next.js; exploring UI design; self-hosting and gaming; init: Marvin-Neff on GitHub"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: TYPO3, PHP, Laravel, TypeScript, JavaScript, React, Next.js, Tailwind, MySQL, PostgreSQL, Docker, Playwright, Claude Code, T3 Code"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 534 Commits, 27 PRs, 108 Issues, 0 Stars, 32 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 535 Commits, 27 PRs, 108 Issues, 0 Stars, 32 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: HTML 55%, PHP 27%, JavaScript 8%, CSS 3%, TypeScript 3%, SCSS 2%, Other 2%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="547 contributions in the last year, current streak (days): 2, longest streak (days): 5"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="548 contributions in the last year, current streak (days): 2, longest streak (days): 5"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main: Everything up-to-date"></picture>
 
 </div>
