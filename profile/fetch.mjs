@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) {
-  console.log('Kein GITHUB_TOKEN gesetzt: Die Karten nutzen Beispieldaten.');
+  console.log('No GITHUB_TOKEN set: the cards use sample data.');
   process.exit(0);
 }
 
@@ -86,4 +86,4 @@ const data = {
 
 await mkdir(new URL('data/', import.meta.url), { recursive: true });
 await writeFile(new URL('data/github.json', import.meta.url), JSON.stringify(data, null, 2));
-console.log(`Gespeichert: ${data.total} Beiträge, ${data.commits} Commits, ${data.repos} Repos.`);
+console.log(`Saved: ${data.total} contributions, ${data.commits} Commits, ${data.repos} Repos.`);

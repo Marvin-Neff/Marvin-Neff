@@ -32,8 +32,8 @@ const fonts = Object.fromEntries(
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const range = (n) => Array.from({ length: n }, (_, i) => i);
-const number = (n) => n.toLocaleString('de-DE');
-const day = (date, options) => new Date(date).toLocaleDateString('de-DE', { timeZone: 'UTC', ...options });
+const number = (n) => n.toLocaleString('en-US');
+const day = (date, options) => new Date(date).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const mix = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
 function randomizer(seed) {
@@ -84,7 +84,7 @@ class Card {
     this.text(61 + (name.length + 1) * 12, 42, command, { size: 16, fill: this.theme.muted });
   }
   sampleLabel() {
-    if (data.sample) this.text(this.width - 38, 42, 'Beispieldaten', { size: 16, fill: this.theme.muted, anchor: 'end' });
+    if (data.sample) this.text(this.width - 38, 42, 'Sample data', { size: 16, fill: this.theme.muted, anchor: 'end' });
   }
   async toString() {
     let faces = '';
@@ -178,7 +178,7 @@ function header(theme, mode) {
   });
 
   const letters = [...config.name.toUpperCase()].map((c) => {
-    if (!FONT_5X7[c]) throw new Error(`Kein Pixel-Buchstabe für „${c}“ in config.name`);
+    if (!FONT_5X7[c]) throw new Error(`No pixel letter for "${c}" in config.name`);
     return FONT_5X7[c].split(' ');
   });
   const lit = range(7).map((row) => letters.map((l) => l[row]).join('0'));
@@ -215,7 +215,7 @@ function header(theme, mode) {
 }
 
 function about(theme) {
-  const card = new Card(theme, 1280, 92 + config.about.length * 46, `Über mich: ${config.about.map((c) => c.message).join('; ')}`);
+  const card = new Card(theme, 1280, 92 + config.about.length * 46, `About: ${config.about.map((c) => c.message).join('; ')}`);
   card.title('about', 'git log --graph');
   const y = (i) => 96 + i * 46;
   card.add(`<rect x="55" y="${y(0)}" width="3" height="${y(config.about.length - 1) - y(0)}" fill="${theme.accent}" class="${card.in('grow', 0.2, 2.6)} top"/>`);
@@ -253,7 +253,7 @@ function stats(theme) {
   const towers = [
     ['Commits', data.commits], ['PRs', data.pullRequests], ['Issues', data.issues], ['Stars', data.stars], ['Repos', data.repos],
   ];
-  const card = new Card(theme, 630, 400, `Statistik: ${towers.map(([l, v]) => `${number(v)} ${l}`).join(', ')}`);
+  const card = new Card(theme, 630, 400, `Stats: ${towers.map(([l, v]) => `${number(v)} ${l}`).join(', ')}`);
   card.title('stats', 'git shortlog -sn');
   card.sampleLabel();
   const max = Math.max(...towers.map(([, v]) => v), 1);
@@ -277,9 +277,9 @@ function stats(theme) {
 function languages(theme) {
   const top = data.languages.slice(0, 6);
   const rest = data.languages.slice(6).reduce((sum, l) => sum + l.size, 0);
-  const shares = toHundred(rest ? [...top, { name: 'Andere', color: theme.muted, size: rest }] : top);
-  const card = new Card(theme, 630, 400, shares.length ? `Sprachen: ${shares.map((l) => `${l.name} ${l.squares} %`).join(', ')}` : 'Sprachen: noch kein öffentlicher Code');
-  card.title('languages', '1 Quadrat = 1 %');
+  const shares = toHundred(rest ? [...top, { name: 'Other', color: theme.muted, size: rest }] : top);
+  const card = new Card(theme, 630, 400, shares.length ? `Languages: ${shares.map((l) => `${l.name} ${l.squares}%`).join(', ')}` : 'Languages: no public code yet');
+  card.title('languages', '1 square = 1%');
   card.sampleLabel();
   const colours = shares.flatMap((l) => Array(l.squares).fill(l.color));
   for (const i of range(100)) {
@@ -288,8 +288,8 @@ function languages(theme) {
     if (colours[i]) card.square(x, y, 26, colours[i], card.in('pop', 0.3 + i * 0.03));
   }
   if (!shares.length) {
-    card.text(374, 210, 'Noch kein', { size: 18, fill: theme.muted });
-    card.text(374, 236, 'öffentlicher Code', { size: 18, fill: theme.muted });
+    card.text(374, 210, 'No public', { size: 18, fill: theme.muted });
+    card.text(374, 236, 'code yet', { size: 18, fill: theme.muted });
   }
   let filled = 0;
   shares.forEach((l, i) => {
@@ -297,14 +297,14 @@ function languages(theme) {
     filled += l.squares;
     card.square(374, 88 + i * 42, 16, l.color, cls);
     card.text(402, 102 + i * 42, l.name, { size: 18, cls });
-    card.text(592, 102 + i * 42, l.squares ? `${l.squares} %` : '< 1 %', { size: 18, fill: theme.muted, anchor: 'end', cls });
+    card.text(592, 102 + i * 42, l.squares ? `${l.squares}%` : '< 1%', { size: 18, fill: theme.muted, anchor: 'end', cls });
   });
   return card;
 }
 
 function streak(theme) {
   const { longest, current } = streaks(data.days);
-  const card = new Card(theme, 1280, 262, `${number(data.total)} Beiträge im letzten Jahr, aktuelle Serie (Tage): ${current.length}, längste Serie (Tage): ${longest.length}`);
+  const card = new Card(theme, 1280, 262, `${number(data.total)} contributions in the last year, current streak (days): ${current.length}, longest streak (days): ${longest.length}`);
   card.title('streak', 'git log --since="1 year ago"');
   card.sampleLabel();
   const offset = new Date(data.days[0].date).getUTCDay();
@@ -323,12 +323,11 @@ function streak(theme) {
   for (const [x, y, nth] of highlights) card.square(x, y, 13, 'none', card.in('pop', 2.4 + nth * step), ` stroke="${theme.text}" stroke-width="2.5"`);
 
   const short = (d) => day(d, { day: 'numeric', month: 'short' });
-  const span = (s) => (s.length > 1 ? `${short(s.start)} – ${short(s.end)}` : s.length ? short(s.start) : 'keine');
-  const days = (n) => (n === 1 ? 'Tag' : 'Tage');
+  const span = (s) => (s.length > 1 ? `${short(s.start)} – ${short(s.end)}` : s.length ? short(s.start) : 'none');
   [
-    [number(data.total), 'Beiträge', 'im letzten Jahr'],
-    [number(current.length), `${days(current.length)} aktuelle Serie`, span(current)],
-    [number(longest.length), `${days(longest.length)} längste Serie`, span(longest)],
+    [number(data.total), 'contributions', 'in the last year'],
+    [number(current.length), 'day streak (current)', span(current)],
+    [number(longest.length), 'day streak (longest)', span(longest)],
   ].forEach(([value, label, detail], i) => {
     const y = 104 + i * 58, cls = card.in('fade', 0.5 + i * 0.9);
     card.text(1004, y + 8, value, { size: 30, weight: 700, fill: i === 2 ? theme.accent : theme.text, anchor: 'end', cls });
@@ -339,7 +338,7 @@ function streak(theme) {
 }
 
 function projectsHeading(theme) {
-  const card = new Card(theme, 1280, 72, 'Projekte');
+  const card = new Card(theme, 1280, 72, 'Projects');
   card.title('projects', 'ls ~/projects');
   for (const i of range(24)) card.square(862 + i * 16, 29, 13, mix(theme.levels[1], theme.accent, i / 23), card.in('pop', 0.2 + i * 0.05));
   return card;
@@ -411,7 +410,7 @@ const cards = [
 
 await rm(here('cards/'), { recursive: true, force: true });
 await mkdir(here('cards/'), { recursive: true });
-let readme = '<!-- Erzeugt von profile/render.mjs. Inhalte in profile/config.json ändern. -->\n<div align="center">\n\n';
+let readme = '<!-- Generated by profile/render.mjs. Edit profile/config.json instead. -->\n<div align="center">\n\n';
 let preview = { light: '', dark: '' };
 let previousWidth = '100%';
 for (const [name, width, draw, url] of cards) {
@@ -429,5 +428,5 @@ for (const [name, width, draw, url] of cards) {
   readme += `${url ? `<a href="${esc(url)}">${picture}</a>` : picture}\n`;
 }
 await writeFile(here('../README.md'), `${readme}\n</div>\n`);
-await writeFile(here('preview.html'), `<!doctype html><html lang="de"><meta charset="utf-8"><title>Vorschau</title><style>body{margin:0;font:16px/1.5 system-ui}section{padding:32px 0}div{width:846px;max-width:calc(100% - 32px);margin:auto;text-align:center}img{max-width:100%;vertical-align:middle}</style><section style="background:#0d1117"><div>${preview.dark}</div></section><section style="background:#fff"><div>${preview.light}</div></section></html>\n`);
-console.log(`${cards.length * 2} Karten gezeichnet${data.sample ? ' (mit Beispieldaten)' : ''}.`);
+await writeFile(here('preview.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><title>Preview</title><style>body{margin:0;font:16px/1.5 system-ui}section{padding:32px 0}div{width:846px;max-width:calc(100% - 32px);margin:auto;text-align:center}img{max-width:100%;vertical-align:middle}</style><section style="background:#0d1117"><div>${preview.dark}</div></section><section style="background:#fff"><div>${preview.light}</div></section></html>\n`);
+console.log(`${cards.length * 2} cards rendered${data.sample ? ' (sample data)' : ''}.`);

@@ -1,8 +1,8 @@
 {
   "username": "Marvin-Neff",
   "name": "MARVIN",
-  "role": "Webentwickler",
-  "location": "Deutschland",
+  "role": "Web developer",
+  "location": "Germany",
   "avatarCrop": {
     "left": 95,
     "top": 22,
@@ -10,23 +10,23 @@
   },
   "about": [
     {
-      "message": "entwickelt mit KI-Agenten: Claude Code und T3 Code",
-      "date": "aktuell"
+      "message": "building with AI agents: Claude Code and T3 Code",
+      "date": "now"
     },
     {
-      "message": "vertieft TYPO3 v14, React und Next.js",
-      "date": "aktuell"
+      "message": "going deeper into TYPO3 v14, React and Next.js",
+      "date": "now"
     },
     {
-      "message": "beschäftigt sich mit UI-Design",
-      "date": "aktuell"
+      "message": "exploring UI design",
+      "date": "now"
     },
     {
-      "message": "Selfhosting und Gaming",
-      "date": "nach Feierabend"
+      "message": "self-hosting and gaming",
+      "date": "after hours"
     },
     {
-      "message": "init: Marvin-Neff auf GitHub",
+      "message": "init: Marvin-Neff on GitHub",
       "date": "Jan 2025"
     }
   ],
@@ -89,26 +89,5 @@
     }
   ],
   "projects": [],
-  "links": [
-    {
-      "name": "GitHub",
-      "icon": "github",
-      "url": "https://github.com/Marvin-Neff?tab=repositories"
-    },
-    {
-      "name": "Instagram",
-      "icon": "instagram",
-      "url": ""
-    },
-    {
-      "name": "LinkedIn",
-      "icon": "linkedin",
-      "url": ""
-    },
-    {
-      "name": "E-Mail",
-      "icon": "email",
-      "url": ""
-    }
-  ]
+  "links": []
 }
